@@ -74,6 +74,18 @@ jobs:
           pip install -r requirements.txt
           PYTHONPATH=external/pyfive pytest benchmarks/ --benchmark-json output.json
 
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run javascript-jsfive benchmarks
+        run: |
+          node --version
+          cd javascript-jsfive
+          npm ci
+          npm run benchmark
+
       - uses: actions/checkout@v4
         name: Load database
         with:

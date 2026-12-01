@@ -1,0 +1,12 @@
+{
+  "name": "javascript-jsfive",
+  "version": "1.0.0",
+  "description": "HDF5 read benchmarks using jsfive.",
+  "type": "module",
+  "scripts": {
+    "benchmark": "node run-benchmarks.mjs"
+  },
+  "dependencies": {
+    "jsfive": "^0.4.2"
+  }
+}

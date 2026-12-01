@@ -15,3 +15,7 @@ BenchmarkDotNet.Artifacts/
 # JAVA
 **/test/target/
 java-jhdf/test/jmh-result.json
+
+# NODE
+node_modules/
+javascript-jsfive/output.json

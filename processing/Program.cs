@@ -46,6 +46,10 @@ database.Add(commitData);
     // python-pyfive
     const string PYTHON_PYFIVE_FILE_PATH = "../python-pyfive/output.json";
     ExtractPythonResult(PYTHON_PYFIVE_FILE_PATH, "python-pyfive");
+
+    // javascript-jsfive
+    const string JAVASCRIPT_JSFIVE_FILE_PATH = "../javascript-jsfive/output.json";
+    ExtractJsResult(JAVASCRIPT_JSFIVE_FILE_PATH, "javascript-jsfive");
 }
 
 // Save database
@@ -136,6 +140,29 @@ void ExtractPythonResult(string filePath, string library)
         var mean = stats
             .GetProperty("mean")
             .GetDouble() * 1000 * 1000;
+
+        var benchmarkResult = new BenchmarkResult(
+            Mean: mean
+        );
+
+        SetBenchmarkResult(testName, library, benchmarkResult);
+    }
+}
+
+void ExtractJsResult(string filePath, string library)
+{
+    var jsonString = File.ReadAllText(filePath);
+    var results = JsonSerializer.Deserialize<JsonElement>(jsonString);
+
+    foreach (var item in results.EnumerateArray())
+    {
+        var testName = item
+            .GetProperty("name")
+            .GetString() ?? throw new Exception("invalid raw data");
+
+        var mean = item
+            .GetProperty("mean")
+            .GetDouble();
 
         var benchmarkResult = new BenchmarkResult(
             Mean: mean

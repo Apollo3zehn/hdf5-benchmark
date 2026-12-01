@@ -17,6 +17,7 @@
         "baseline": "HDF5 1.10.6 (C)",
         "dotnet-purehdf": "PureHDF (.NET)",
         "java-jhdf": "jHDF (Java)",
-        "python-pyfive": "pyfive (Python)"
+        "python-pyfive": "pyfive (Python)",
+        "javascript-jsfive": "jsfive (JavaScript)"
     }
 }

@@ -1,7 +1,6 @@
 package org.java_jhdf;
 
 import java.nio.file.Paths;
-import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
 
 import org.openjdk.jmh.annotations.Benchmark;
@@ -45,10 +44,11 @@ public class chunked_btree1_no_filter_2d_slice {
     @OutputTimeUnit(TimeUnit.MICROSECONDS)
     @Fork(2)
     public void run(MyState state) {
-        long[][] data = (long[][])state.Dataset.getData();
-        long[] slicedData = Arrays.copyOfRange(data[0], 100, 200);
+        // Read only the 1 x 100 slice (rows 0, cols 100-199) as a flat array,
+        // matching the PureHDF and pyfive slice benchmarks which read just 100 elements
+        long[] data = (long[])state.Dataset.getDataFlat(new long[]{0, 100}, new int[]{1, 100});
 
-        if (slicedData[0] != 100 || slicedData[99] != 199)
+        if (data[0] != 100 || data[99] != 199)
             throw new RuntimeException("Invalid data");
     }
 

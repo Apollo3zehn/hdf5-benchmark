@@ -44,9 +44,9 @@ public class chunked_fixed_array_paged_no_filter_2d {
     @OutputTimeUnit(TimeUnit.MICROSECONDS)
     @Fork(2)
     public void run(MyState state) {
-        int[][] data = (int[][])state.Dataset.getData();
+        int[] data = (int[])state.Dataset.getDataFlat();
 
-        if (data[0][1] != 1 || data[1][0] != 4)
+        if (data[1] != 1 || data[4] != 4)
             throw new RuntimeException("Invalid data");
     }
 

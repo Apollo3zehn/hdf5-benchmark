@@ -44,9 +44,9 @@ public class chunked_btree1_no_filter_2d {
     @OutputTimeUnit(TimeUnit.MICROSECONDS)
     @Fork(2)
     public void run(MyState state) {
-        long[][] data = (long[][])state.Dataset.getData();
+        long[] data = (long[])state.Dataset.getDataFlat();
 
-        if (data[0][1] != 1 || data[0][100] != 100 || data[999][9999] != 1000 * 10000 - 1)
+        if (data[1] != 1 || data[100] != 100 || data[1000 * 10000 - 1] != 1000 * 10000 - 1)
             throw new RuntimeException("Invalid data");
     }
 
